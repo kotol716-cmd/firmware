@@ -1,5 +1,5 @@
 // #include "CYD28_TouchscreenR.h"
-#include "core/powersave.h"
+#include "core/powerSave.h"
 #include "core/utils.h"
 #include "hal/bright/bright.h"
 #include "hal/device.h"
