@@ -1,30 +1,33 @@
-#include "CYD28_TouchscreenR.h"
-#include "core/powerSave.h"
+// #include "CYD28_TouchscreenR.h"
+#include "core/powersave.h"
 #include "core/utils.h"
 #include "hal/bright/bright.h"
 #include "hal/device.h"
-#include "hal/inputs/touch.h"
+// #include "hal/inputs/touch.h"
 #include <interface.h>
 
 #define BTN_ACT LOW
 #define BTN_PIN 0
 
-extern CYD28_TouchR touch; // defined by hal/inputs/touch.cpp
+// extern CYD28_TouchR touch; // defined by hal/inputs/touch.cpp
 
+/*
 static DeviceTouch touchCfg() {
     DeviceTouch cfg;
     // The XPT2046 reports landscape (rotation 1) coordinates
     // rotation:        0      1      2      3
-    const bool swapXY[4] = {true, false, true, false};
+    const bool swapXY[4]  = {true, false, true, false};
     const bool mirrorX[4] = {true, false, false, true};
     const bool mirrorY[4] = {false, false, true, true};
     for (int i = 0; i < 4; i++) {
-        cfg.SwapXY[i] = swapXY[i];
-        cfg.MirrorX[i] = mirrorX[i];
-        cfg.MirrorY[i] = mirrorY[i];
+        cfg.swapXY[i]  = swapXY[i];
+        cfg.mirrorX[i] = mirrorX[i];
+        cfg.mirrorY[i] = mirrorY[i];
     }
     return cfg;
 }
+*/
+
 
 /***************************************************************************************
 ** Function name: _setup_gpio()
