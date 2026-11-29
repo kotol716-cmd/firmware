@@ -58,8 +58,9 @@ void _setup_gpio() {
     }; // sck,miso,mosi,cs (shares VSPI bus with TFT/touch)
 
     // Keep XPT2046 CS high until needed
-    pinMode(XPT2046_SPI_CONFIG_CS_GPIO_NUM, OUTPUT);
-    digitalWrite(XPT2046_SPI_CONFIG_CS_GPIO_NUM, HIGH);
+   // pinMode(XPT2046_SPI_CONFIG_CS_GPIO_NUM, OUTPUT);
+// digitalWrite(XPT2046_SPI_CONFIG_CS_GPIO_NUM, HIGH);
+
 
     bruceConfig.colorInverted = 1;
 }
@@ -71,12 +72,14 @@ void _setup_gpio() {
 ***************************************************************************************/
 void _post_setup_gpio() {
     // Initialize XPT2046 touch using hardware SPI (shares bus with display)
-    // Initialize XPT2046 touch using hardware SPI (shares bus with display)
+    /*
     if (!hal_touch_init(touchCfg(), 0, TFT_MOSI == CYD28_TouchR_MOSI)) {
         Serial.println("[TOUCH] XPT2046 not started");
     } else {
         Serial.println("[TOUCH] XPT2046 started OK");
     }
+*/
+
 
     // Backlight on
     hal_bright_attach(TFT_BL);
@@ -95,6 +98,7 @@ void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
 ** Handles the variables PrevPress, NextPress, SelPress, AnyKeyPress and EscPress
 **********************************************************************/
 void InputHandler(void) {
+    /*
     static long d_tmp = 0;
     if (millis() - d_tmp > 200 || LongPress) {
         BruceTouchPoint t;
@@ -103,7 +107,7 @@ void InputHandler(void) {
             hal_touch_apply(t);
         }
     }
-
+*/
     checkPowerSaveTime();
     if (digitalRead(BTN_PIN) == BTN_ACT) {
         if (!wakeUpScreen()) AnyKeyPress = true;
